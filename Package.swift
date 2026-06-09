@@ -135,12 +135,12 @@ let package = Package(
   dependencies: [
     .package(
       url: "https://github.com/importRyan/promises.git",
-      revision: "e12b58eb27bf90b221a43ff399c8fd55ff191408"
+      revision: "e29746168701bb83d9fa29d43daf11649da94a44"
     ),
     googleAppMeasurementDependency(),
     .package(
       url: "https://github.com/importRyan/GoogleDataTransport.git",
-      revision: "ff62589bb82c37cc4e20d6bcdc70c20df9ed66de"
+      revision: "5631a90c52b933eee8361f9cbeb7736f352072e8"
     ),
     .package(
       url: "https://github.com/importRyan/GoogleUtilities.git",
@@ -152,7 +152,7 @@ let package = Package(
     ),
     .package(
       url: "https://github.com/importRyan/nanopb.git",
-      revision: "20639538b6e31f688a8cd9d18dd2d06a736cf1f0"
+      revision: "472eb01ad9e4108332bba93582e1871ebdda6308"
     ),
     abseilDependency(),
     grpcDependency(),
@@ -162,7 +162,7 @@ let package = Package(
     ),
     .package(
       url: "https://github.com/importRyan/leveldb.git",
-      revision: "362dc6657e43d3e909f9381cbb47025c2ebaf137"
+      revision: "b1245eb7d5c3c8dc30082f65b40fa4a066abb9f4"
     ),
     .package(
       url: "https://github.com/SlaunchaMan/GCDWebServer.git",
@@ -170,10 +170,10 @@ let package = Package(
     ),
     .package(
       url: "https://github.com/importRyan/interop-ios-for-google-sdks.git",
-      revision: "c4db0afff9997b9b5647f83ba1fe4028aeba71f2"
+      revision: "e3751352ef9d8f11205c0ff2f3e6ec47bcf39ce5"
     ),
     .package(url: "https://github.com/importRyan/app-check.git",
-             revision: "7a8fb32e81bba68c0f0e80f36009d232f5523fa8"),
+             revision: "17b9d07a35878fce4c7e6512ac1f2aa30385c284"),
   ],
   targets: [
     .target(
@@ -1428,7 +1428,7 @@ func googleAppMeasurementDependency() -> Package.Dependency {
     return .package(url: appMeasurementURL, branch: "main")
   }
 
-  return .package(url: appMeasurementURL, revision: "ab4547c3c30615fbdf28ec50f6a5b8c1a2f51130")
+  return .package(url: appMeasurementURL, revision: "6497db8165a08d29ad0f43fc90f1c4c8feb1b5ea")
 }
 
 func abseilDependency() -> Package.Dependency {
@@ -1443,7 +1443,7 @@ func abseilDependency() -> Package.Dependency {
 
   return .package(
     url: "https://github.com/importRyan/abseil-cpp-binary.git",
-    revision: "9a6aa6e212431da32db0e94368f5199bd93409aa"
+    revision: "1fae7e0f588d3cb41bda4de0137eb0371e062b60"
   )
 }
 
@@ -1456,7 +1456,7 @@ func grpcDependency() -> Package.Dependency {
 
   return .package(
     url: "https://github.com/importRyan/grpc-binary.git",
-    revision: "fa4efb92bdd9d6c38960ac7c112e7bad0ede388d"
+    revision: "1e2120390939cf3b20184b3810a03796310cf196"
   )
 }
 
