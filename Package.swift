@@ -24,7 +24,7 @@ let shouldUseSourceFirestore = Context.environment["FIREBASE_SOURCE_FIRESTORE"] 
 
 let package = Package(
   name: "Firebase",
-  platforms: [.iOS(.v15), .macCatalyst(.v15), .macOS(.v10_15), .tvOS(.v15), .watchOS(.v7)],
+  platforms: [.iOS(.v15), .macCatalyst(.v15), .macOS(.v10_15), .tvOS(.v15), .watchOS(.v9)],
   products: [
     .library(
       name: "FirebaseAI",
@@ -134,25 +134,25 @@ let package = Package(
   ],
   dependencies: [
     .package(
-      url: "https://github.com/google/promises.git",
-      "2.4.0" ..< "3.0.0"
+      url: "https://github.com/importRyan/promises.git",
+      revision: "e12b58eb27bf90b221a43ff399c8fd55ff191408"
     ),
     googleAppMeasurementDependency(),
     .package(
-      url: "https://github.com/google/GoogleDataTransport.git",
-      "10.1.0" ..< "11.0.0"
+      url: "https://github.com/importRyan/GoogleDataTransport.git",
+      revision: "ff62589bb82c37cc4e20d6bcdc70c20df9ed66de"
     ),
     .package(
-      url: "https://github.com/google/GoogleUtilities.git",
-      "8.1.0" ..< "9.0.0"
+      url: "https://github.com/importRyan/GoogleUtilities.git",
+      revision: "3607538cee5b2a20d8eec2dd1b6b3b946ce81128"
     ),
     .package(
-      url: "https://github.com/google/gtm-session-fetcher.git",
-      "3.4.1" ..< "6.0.0"
+      url: "https://github.com/importRyan/gtm-session-fetcher.git",
+      revision: "fc8709628338e0b53c3192bc4ac0632612b9fab9"
     ),
     .package(
-      url: "https://github.com/firebase/nanopb.git",
-      "2.30910.0" ..< "2.30911.0"
+      url: "https://github.com/importRyan/nanopb.git",
+      revision: "20639538b6e31f688a8cd9d18dd2d06a736cf1f0"
     ),
     abseilDependency(),
     grpcDependency(),
@@ -161,19 +161,19 @@ let package = Package(
       revision: "2c0bfd373289f4a7716db5d6db471640f91a6507"
     ),
     .package(
-      url: "https://github.com/firebase/leveldb.git",
-      "1.22.2" ..< "1.23.0"
+      url: "https://github.com/importRyan/leveldb.git",
+      revision: "362dc6657e43d3e909f9381cbb47025c2ebaf137"
     ),
     .package(
       url: "https://github.com/SlaunchaMan/GCDWebServer.git",
       revision: "935e2736044e71e5341663c3cc9a335ba6867a2b"
     ),
     .package(
-      url: "https://github.com/google/interop-ios-for-google-sdks.git",
-      "101.0.0" ..< "102.0.0"
+      url: "https://github.com/importRyan/interop-ios-for-google-sdks.git",
+      revision: "c4db0afff9997b9b5647f83ba1fe4028aeba71f2"
     ),
-    .package(url: "https://github.com/google/app-check.git",
-             "11.0.1" ..< "12.0.0"),
+    .package(url: "https://github.com/importRyan/app-check.git",
+             revision: "7a8fb32e81bba68c0f0e80f36009d232f5523fa8"),
   ],
   targets: [
     .target(
@@ -1420,7 +1420,7 @@ func firebaseCrashlyticsTarget() -> Target {
 }
 
 func googleAppMeasurementDependency() -> Package.Dependency {
-  let appMeasurementURL = "https://github.com/google/GoogleAppMeasurement.git"
+  let appMeasurementURL = "https://github.com/importRyan/GoogleAppMeasurement.git"
 
   // Point SPM CI to the tip of main of https://github.com/google/GoogleAppMeasurement so that the
   // release process can defer publishing the GoogleAppMeasurement tag until after testing.
@@ -1428,41 +1428,36 @@ func googleAppMeasurementDependency() -> Package.Dependency {
     return .package(url: appMeasurementURL, branch: "main")
   }
 
-  return .package(url: appMeasurementURL, exact: "12.14.0")
+  return .package(url: appMeasurementURL, revision: "ab4547c3c30615fbdf28ec50f6a5b8c1a2f51130")
 }
 
 func abseilDependency() -> Package.Dependency {
-  let packageInfo: (url: String, range: Range<Version>)
-
   // If building Firestore from source, abseil will need to be built as source
   // as the headers in the binary version of abseil are unusable.
   if shouldUseSourceFirestore {
-    packageInfo = (
-      "https://github.com/firebase/abseil-cpp-SwiftPM.git",
+    return .package(
+      url: "https://github.com/firebase/abseil-cpp-SwiftPM.git",
       "0.20240722.0" ..< "0.20240723.0"
-    )
-  } else {
-    packageInfo = (
-      "https://github.com/google/abseil-cpp-binary.git",
-      "1.2024072200.0" ..< "1.2024072300.0"
     )
   }
 
-  return .package(url: packageInfo.url, packageInfo.range)
+  return .package(
+    url: "https://github.com/importRyan/abseil-cpp-binary.git",
+    revision: "9a6aa6e212431da32db0e94368f5199bd93409aa"
+  )
 }
 
 func grpcDependency() -> Package.Dependency {
-  let packageInfo: (url: String, range: Range<Version>)
-
   // If building Firestore from source, abseil will need to be built as source
   // as the headers in the binary version of abseil are unusable.
   if shouldUseSourceFirestore {
-    packageInfo = ("https://github.com/grpc/grpc-ios.git", "1.69.0" ..< "1.70.0")
-  } else {
-    packageInfo = ("https://github.com/google/grpc-binary.git", "1.69.0" ..< "1.70.0")
+    return .package(url: "https://github.com/grpc/grpc-ios.git", "1.69.0" ..< "1.70.0")
   }
 
-  return .package(url: packageInfo.url, packageInfo.range)
+  return .package(
+    url: "https://github.com/importRyan/grpc-binary.git",
+    revision: "fa4efb92bdd9d6c38960ac7c112e7bad0ede388d"
+  )
 }
 
 func firestoreWrapperTarget() -> Target {
