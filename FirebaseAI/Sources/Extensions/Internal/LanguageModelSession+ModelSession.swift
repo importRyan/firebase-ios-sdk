@@ -92,8 +92,8 @@
     public func _streamResponse(to prompt: [any Part], schema: FirebaseAI.GenerationSchema?,
                                 includeSchemaInPrompt: Bool,
                                 options: any GenerationOptionsRepresentable)
-      -> sending AsyncThrowingStream<_ModelSessionResponse, any Error> {
-      return AsyncThrowingStream { continuation in
+      -> sending AsyncThrowingStream<_ModelSessionResponse, any Swift.Error> {
+      return AsyncThrowingStream<_ModelSessionResponse, any Swift.Error> { continuation in
         let foundationModelsPrompt: Prompt
         do {
           foundationModelsPrompt = try prompt.toFoundationModelsPrompt()
